@@ -4,8 +4,9 @@ using SGit.Git;
 
 namespace SGit.Git;
 
-static void GitInstall()
+public static class GitInstall
 {
+    public static string? Install(){
     if (OperatingSystem.IsWindows())
     {
         var process = new Process();
@@ -30,7 +31,7 @@ static void GitInstall()
         Console.WriteLine("Git install on Linux is currently unsuported because of distros!");
         Console.WriteLine("Install Git manually by your app manager!");
         Console.WriteLine("After that come back and it should work!");
-        break;
+        return null;
     }
     else if (OperatingSystem.IsMacOS())
     {
@@ -50,6 +51,7 @@ static void GitInstall()
         }
         return null;
     }
-    GitDetector.CheckInstall();
-    
+    GitDetector.CheckInstall(null);
+    return null;
+    }
 }

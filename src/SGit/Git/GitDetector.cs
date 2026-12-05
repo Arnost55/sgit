@@ -37,8 +37,10 @@ public static class GitDetector
                 return output.Split('\n')[0].Trim();
             }
             return null;
-        } else if (OperatingSystem.IsMacOS() || OperatingSystem.IsLinux)
+        } else if (OperatingSystem.IsMacOS() || OperatingSystem.IsLinux())
         {
+            var process = new Process();
+            
             process.StartInfo.FileName = "which";
             process.StartInfo.Arguments = "git";
             process.StartInfo.RedirectStandardOutput = true;
@@ -56,6 +58,7 @@ public static class GitDetector
         else
         {
             Console.WriteLine($"Uknown OS. Exitting...");
+            return null;
         }
     }
     // check whether Git is installed
@@ -77,23 +80,29 @@ public static class GitDetector
             Console.WriteLine("Git not installed or not in path!");
             Console.WriteLine("Do you want to install it now?");
             Console.WriteLine("y/N default is (no)");
-            if (Console.ReadLine() == y || Console.ReadLine() == Y || Console.ReadLine() == yes)
+            string? answer = Console.ReadLine()?.Trim().ToLowerInvariant();
+            if (answer == "y" || answer == "yes")
             {
-                GitInstall();
+                GitInstall.Install();
 
             }
-            else if (Console.ReadLine() == n || Console.ReadLine() == N || Console.ReadLine() == no)
+            else if (answer == "n" || answer == "no")
             {
                 Console.WriteLine("You chose No.");
                 Console.WriteLine("Not Installing. Exiting...");
-                break;
+                return;
             }
             else
             {
                 Console.WriteLine("Bad answer. Exiting...");
-                break;
+                return;
             }
         }
         SGit.Config.ConfigManager.Write(settings);
+    }
+
+    internal static void CheckInstall()
+    {
+        CheckInstall();
     }
 }
